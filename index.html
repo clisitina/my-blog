@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✿ 的个人小窝 ✿</title>
+    <style>
+        /* ===== 全局重置 & 字体 ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #f8a5c2;
+            --pink-light: #fce4ec;
+            --purple: #c49bda;
+            --purple-light: #f3e5f5;
+            --blue: #81cfe0;
+            --blue-light: #e0f7fa;
+            --yellow: #ffe082;
+            --green: #a5d6a7;
+            --bg: #fff5f9;
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --text: #4a4a6a;
+            --text-light: #8a8aaa;
+            --shadow: 0 8px 32px rgba(200, 120, 180, 0.12);
+            --radius: 20px;
+            --radius-sm: 12px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== 浮动装饰粒子 ===== */
+        .floating-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 1.4rem;
+            opacity: 0.35;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255, 245, 249, 0.7);
+            border-bottom: 1px solid rgba(200, 120, 180, 0.10);
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: box-shadow 0.3s;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(200, 120, 180, 0.10);
+        }
+
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.25s;
+        }
+
+        .nav-links a:hover {
+            background: var(--pink-light);
+            color: var(--pink);
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            background: linear-gradient(160deg, #fff5f9 0%, #f0e6ff 50%, #e6f7ff 100%);
+        }
+
+        .hero-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 40px rgba(200, 120, 180, 0.25);
+            animation: avatarPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes avatarPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .hero .tags {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero .tags span {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .hero .scroll-hint {
+            margin-top: 3rem;
+            font-size: 1.6rem;
+            animation: bounceDown 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* ===== 通用分区 ===== */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 5rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header .icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ===== Skill 卡片 ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(200, 120, 180, 0.18);
+        }
+
+        .skill-card .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: #f0e0f0;
+            border-radius: 999px;
+            margin-top: 0.8rem;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ===== Hobbies ===== */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hobby-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius);
+            padding: 2rem 1.2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-6px) rotate(1deg);
+        }
+
+        .hobby-card .hobby-icon {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .hobby-card h3 {
+            font-size: 1.05rem;
+        }
+
+        /* ===== Games ===== */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(200, 120, 180, 0.18);
+        }
+
+        .game-banner {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+        }
+
+        .game-banner .game-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            padding: 0.15rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .game-info {
+            padding: 1.2rem 1.5rem 1.5rem;
+        }
+
+        .game-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .game-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .game-stars {
+            margin-top: 0.5rem;
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+
+        /* ===== Anime ===== */
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .anime-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-6px) rotate(-0.5deg);
+        }
+
+        .anime-banner {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+        }
+
+        .anime-banner .anime-score {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(6px);
+            color: #ffd700;
+            padding: 0.15rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .anime-info {
+            padding: 1.2rem 1.5rem 1.5rem;
+        }
+
+        .anime-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .anime-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* ===== 语录 ===== */
+        .quote-section {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e0f7fa);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .quote-section blockquote {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.25rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--text);
+            line-height: 1.9;
+        }
+
+        .quote-section blockquote::before {
+            content: '「';
+            font-size: 2.5rem;
+            color: var(--pink);
+        }
+
+        .quote-section blockquote::after {
+            content: '」';
+            font-size: 2.5rem;
+            color: var(--purple);
+        }
+
+        .quote-section .quote-author {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        footer .footer-heart {
+            color: var(--pink);
+            font-size: 1.2rem;
+        }
+
+        /* ===== 滚动动画 ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ===== 返回顶部 ===== */
+        .back-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 99;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: #fff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(200, 120, 180, 0.30);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s, transform 0.4s;
+            pointer-events: none;
+        }
+
+        .back-top.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .back-top:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 640px) {
+            .navbar { padding: 0 1rem; }
+            .nav-links { gap: 0; }
+            .nav-links a { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
+            .hero h1 { font-size: 2rem; }
+            .hero-avatar { width: 100px; height: 100px; font-size: 2.8rem; }
+            .section { padding: 3rem 1.2rem; }
+            .section-header h2 { font-size: 1.6rem; }
+            .skills-grid, .hobbies-grid, .games-grid, .anime-grid {
+                grid-template-columns: 1fr;
+            }
+            .quote-section blockquote { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 浮动粒子 ===== -->
+    <div class="floating-particles" id="particles"></div>
+
+    <!-- ===== 导航栏 ===== -->
+    <nav class="navbar" id="navbar">
+        <span class="nav-logo">✦ 避难所</span>
+        <ul class="nav-links">
+            <li><a href="#skills">能力</a></li>
+            <li><a href="#hobbies">爱好</a></li>
+            <li><a href="#games">游戏</a></li>
+            <li><a href="#anime">动漫</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+        <div class="hero-avatar">
+            <img src="001.jpeg" alt="avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+        </div>
+        <h1>Akemi焰 ~</h1>
+        <p class="subtitle">这里是 <strong style="color:var(--pink);">明轩</strong> 的个人小窝 · 一只喜欢二次元的程序猿</p>
+        <div class="tags">
+            <span>💻 全栈开发</span>
+            <span>🎨 二次元</span>
+            <span>📸 摄影</span>
+            <span>🎮 游戏宅</span>
+            <span>📚 番剧追番</span>
+        </div>
+        <div class="scroll-hint" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">⌄</div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section" id="skills">
+        <div class="section-header reveal">
+            <span class="icon">⚡</span>
+            <h2>个人能力</h2>
+            <p>不断学习中 · 用代码创造美好事物 ✨</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card reveal reveal-delay-1">
+                <div class="skill-icon">🌐</div>
+                <h3>前端开发</h3>
+                <p style="font-size:0.85rem;color:var(--text-light);">Vue / React / TS</p>
+                <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-card reveal reveal-delay-2">
+                <div class="skill-icon">🎬</div>
+                <h3>视频剪辑</h3>
+                <p style="font-size:0.85rem;color:var(--text-light);">Premiere / After Effects / Final Cut</p>
+                <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
+            </div>
+            <div class="skill-card reveal reveal-delay-3">
+                <div class="skill-icon">🎮</div>
+                <h3>独立游戏制作</h3>
+                <p style="font-size:0.85rem;color:var(--text-light);">Unity / Godot / RPG Maker</p>
+                <div class="skill-bar"><div class="skill-bar-fill" data-width="68"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Hobbies ===== -->
+    <section class="section" id="hobbies">
+        <div class="section-header reveal">
+            <span class="icon">✨</span>
+            <h2>兴趣爱好</h2>
+            <p>生活不只是代码，还有热爱 ✨</p>
+        </div>
+        <div class="hobbies-grid">
+            <div class="hobby-card reveal reveal-delay-1">
+                <span class="hobby-icon">🎵</span>
+                <h3>听音乐</h3>
+                <p style="font-size:0.85rem;color:var(--text-light);">J-Pop · 动画OST ·  Lo-fi</p>
+            </div>
+            <div class="hobby-card reveal reveal-delay-2">
+                <span class="hobby-icon">📸</span>
+                <h3>摄影</h3>
+                <p style="font-size:0.85rem;color:var(--text-light);">街拍 · 风景 · 日常记录</p>
+            </div>
+            <div class="hobby-card reveal reveal-delay-3">
+                <span class="hobby-icon">🎨</span>
+                <h3>涂鸦 / 画画</h3>
+                <p style="font-size:0.85rem;color:var(--text-light);">板绘 · 摸鱼 · 涂涂改改</p>
+            </div>
+            <div class="hobby-card reveal reveal-delay-4">
+                <span class="hobby-icon">📚</span>
+                <h3>看小说</h3>
+                <p style="font-size:0.85rem;color:var(--text-light);">轻小说 · 科幻 · 奇幻</p>
+            </div>
+            <div class="hobby-card reveal reveal-delay-1">
+                <span class="hobby-icon">🎧</span>
+                <h3>Vocaloid</h3>
+                <p style="font-size:0.85rem;color:var(--text-light);">初音未来 · 术力口</p>
+            </div>
+            <div class="hobby-card reveal reveal-delay-2">
+                <span class="hobby-icon">🎮</span>
+                <h3>游戏</h3>
+                <p style="font-size:0.85rem;color:var(--text-light);">RPG · 开放世界 · 独立游戏</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Games ===== -->
+    <section class="section" id="games">
+        <div class="section-header reveal">
+            <span class="icon">🎮</span>
+            <h2>平时玩的游戏</h2>
+            <p>每一款游戏都是一段旅程 🎯</p>
+        </div>
+        <div class="games-grid">
+            <div class="game-card reveal reveal-delay-1">
+                <div class="game-banner" style="background:linear-gradient(135deg,#d4a5e0,#a1c4fd);">
+                    🎮
+                    <span class="game-tag">RPG</span>
+                </div>
+                <div class="game-info">
+                    <h3>原神 · Genshin</h3>
+                    <p>提瓦特大陆的冒险从未停止，最喜欢探索每个角落的故事。</p>
+                    <div class="game-stars">★★★★★</div>
+                </div>
+            </div>
+            <div class="game-card reveal reveal-delay-2">
+                <div class="game-banner" style="background:linear-gradient(135deg,#ffecd2,#fcb69f);">
+                    🎮
+                    <span class="game-tag">ARPG</span>
+                </div>
+                <div class="game-info">
+                    <h3>崩坏：星穹铁道</h3>
+                    <p>穿梭于星空的列车，每一站都有新的故事和伙伴。</p>
+                    <div class="game-stars">★★★★★</div>
+                </div>
+            </div>
+            <div class="game-card reveal reveal-delay-3">
+                <div class="game-banner" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);">
+                    🎮
+                    <span class="game-tag">ACT</span>
+                </div>
+                <div class="game-info">
+                    <h3>艾尔登法环</h3>
+                    <p>在狭间之地中挑战自我，每一场战斗都让人热血沸腾。</p>
+                    <div class="game-stars">★★★★☆</div>
+                </div>
+            </div>
+            <div class="game-card reveal reveal-delay-4">
+                <div class="game-banner" style="background:linear-gradient(135deg,#fbc2eb,#a6c1ee);">
+                    🎮
+                    <span class="game-tag">Simulation</span>
+                </div>
+                <div class="game-info">
+                    <h3>星露谷物语</h3>
+                    <p>经营农场，钓鱼采矿，和村民们建立友谊，恬静又治愈。</p>
+                    <div class="game-stars">★★★★☆</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Anime ===== -->
+    <section class="section" id="anime">
+        <div class="section-header reveal">
+            <span class="icon">🎬</span>
+            <h2>平时看的动漫</h2>
+            <p>二次元的感动，永不过期 📺</p>
+        </div>
+        <div class="anime-grid">
+            <div class="anime-card reveal reveal-delay-1">
+                <div class="anime-banner" style="background:linear-gradient(135deg,#667eea,#764ba2);">
+                    🎬
+                    <span class="anime-score">⭐ 9.8</span>
+                </div>
+                <div class="anime-info">
+                    <h3>葬送的芙莉莲</h3>
+                    <p>勇者一行人之后的旅程，关于时间、生命与羁绊的温柔物语。</p>
+                </div>
+            </div>
+            <div class="anime-card reveal reveal-delay-2">
+                <div class="anime-banner" style="background:linear-gradient(135deg,#fa709a,#fee140);">
+                    🎬
+                    <span class="anime-score">⭐ 9.7</span>
+                </div>
+                <div class="anime-info">
+                    <h3>进击的巨人</h3>
+                    <p>史诗般的叙事，深刻的人性探讨，至今难忘的震撼体验。</p>
+                </div>
+            </div>
+            <div class="anime-card reveal reveal-delay-3">
+                <div class="anime-banner" style="background:linear-gradient(135deg,#89f7fe,#66a6ff);">
+                    🎬
+                    <span class="anime-score">⭐ 9.5</span>
+                </div>
+                <div class="anime-info">
+                    <h3>紫罗兰永恒花园</h3>
+                    <p>每一帧都是壁纸，每一个故事都让人泪流满面。</p>
+                </div>
+            </div>
+            <div class="anime-card reveal reveal-delay-4">
+                <div class="anime-banner" style="background:linear-gradient(135deg,#f093fb,#f5576c);">
+                    🎬
+                    <span class="anime-score">⭐ 9.6</span>
+                </div>
+                <div class="anime-info">
+                    <h3>间谍过家家</h3>
+                    <p>温馨搞笑的伪装家庭日常，安妮亚太可爱了！</p>
+                </div>
+            </div>
+            <div class="anime-card reveal reveal-delay-1">
+                <div class="anime-banner" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">
+                    🎬
+                    <span class="anime-score">⭐ 9.4</span>
+                </div>
+                <div class="anime-info">
+                    <h3>夏目友人帐</h3>
+                    <p>温暖治愈的妖怪物语，每一集都能抚平内心的焦躁。</p>
+                </div>
+            </div>
+            <div class="anime-card reveal reveal-delay-2">
+                <div class="anime-banner" style="background:linear-gradient(135deg,#ffecd2,#fcb69f);">
+                    🎬
+                    <span class="anime-score">⭐ 9.3</span>
+                </div>
+                <div class="anime-info">
+                    <h3>咒术回战</h3>
+                    <p>酣畅淋漓的战斗，独特的咒术世界观，五条悟太帅了！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 语录 ===== -->
+    <section class="quote-section">
+        <blockquote>
+            世界は思ってるよりずっと広くて、<br>
+            でも、案外優しい場所かもしれない
+        </blockquote>
+        <p class="quote-author">—— 世界比想象中更广阔，<br>但也可能意外地是一个温柔的地方</p>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <p>
+            <span class="footer-heart">❤</span>
+            Made with lots of love, code & 二次元
+            <span class="footer-heart">❤</span>
+        </p>
+        <p style="margin-top:0.3rem;font-size:0.75rem;">&copy; 2026 Neko · All Rights Reserved</p>
+    </footer>
+
+    <!-- ===== 返回顶部 ===== -->
+    <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script>
+        // ===== 浮动粒子 =====
+        (function initParticles() {
+            const container = document.getElementById('particles');
+            const emojis = ['🌸','✨','⭐','🎀','🦋','🍀','💫','🌈','🎵','🍭','🌙','☕','🎮','📖','🎨'];
+            for (let i = 0; i < 24; i++) {
+                const el = document.createElement('span');
+                el.className = 'particle';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.animationDuration = (12 + Math.random() * 18) + 's';
+                el.style.animationDelay = (Math.random() * 20) + 's';
+                el.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+                container.appendChild(el);
+            }
+        })();
+
+        // ===== 导航栏滚动效果 =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // ===== 滚动显示动画 (Intersection Observer) =====
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // 如果包含 skill bar，触发动画
+                    const bars = entry.target.querySelectorAll('.skill-bar-fill');
+                    bars.forEach(bar => {
+                        bar.style.width = bar.dataset.width + '%';
+                    });
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealEls.forEach(el => observer.observe(el));
+
+        // ===== 返回顶部按钮 =====
+        const backTop = document.getElementById('backTop');
+        window.addEventListener('scroll', () => {
+            backTop.classList.toggle('show', window.scrollY > 500);
+        });
+
+        // ===== 打字效果标题 =====
+        (function typeEffect() {
+            const h1 = document.querySelector('.hero h1');
+            const original = h1.textContent;
+            h1.textContent = '';
+            let i = 0;
+            function type() {
+                if (i < original.length) {
+                    h1.textContent += original[i];
+                    i++;
+                    setTimeout(type, 90 + Math.random() * 60);
+                }
+            }
+            // 页面加载后开始打字
+            setTimeout(type, 600);
+        })();
+    </script>
+</body>
+</html>
